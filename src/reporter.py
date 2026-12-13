@@ -1,7 +1,12 @@
-# опишите пустой класс с именем DataFrameReporter
+
+
 class DataFrameReporter:
-    pass
+    def __init__(self, float_format='0.05f', percent_format='0.02%', include_all=False):
+        self.float_format = float_format
+        self.percent_format = percent_format
+        self.inlude_all = include_all
 
-reporter = DataFrameReporter()# создайте экземпляр класса и положите его в переменную reporter
 
-print(type(reporter))# выведите на экран тип переменной reporter
+# добавь в класс конструктор
+
+reporter = DataFrameReporter()       
