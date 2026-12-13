@@ -1,32 +1,40 @@
-from pathlib import Path
-
-import pandas as pd
-
-
 class DataFrameReporter:
     def __init__(self, float_format='0.05f', percent_format='0.02%', include_all=False):
         self.float_format = float_format
         self.percent_format = percent_format
         self.include_all = include_all
-
+                
     def show_report(self, df, title=None):
-        if title is not None:
+        if title:
             print(title)
+    
+        print('Количество столбцов:', df.shape[1])
+        print('Количество строк:', df.shape[0])
 
-        columns_count = df.shape[1]
-        rows_count = df.shape[0]
-        duplicates_count = df.duplicated().sum()
-        duplicates_share = duplicates_count / rows_count
+        duplicates = df.duplicated().sum()
+        print('Количество дубликатов:', duplicates)
 
-        print(f'Количество столбцов: {columns_count}')
-        print(f'Количество строк: {rows_count}')
-        print(f'Количество дубликатов: {duplicates_count}')
-        print(f'Доля дубликатов: {format(duplicates_share, self.percent_format)}')
+        print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
+
+        # выведите результат describe с параметром include='all', если include_all класса равен True
+        # если include_all класса равен False, то используйте значение include по умолчанию
+        if self.include_all:
+            print(df.describe(include='all'))
+        else:
+            print(df.describe())
 
 
-reporter = DataFrameReporter()
+from pathlib import Path
 
-DATA_PATH = Path(__file__).parent.parent / 'data' / 'payments.csv'
-data = pd.read_csv(DATA_PATH)
+import pandas as pd
 
-reporter.show_report(data)
+data = pd.read_csv(Path(__file__).parent.parent / 'data' / 'payments.csv')
+
+# не нужно менять код ниже - он для проверки правильности работы show_report с разн...
+# ↓↓↓ здесь оставьте все строки из прекода как есть ↓↓↓ыми настройками
+reporter_1 = DataFrameReporter(float_format='0.02f', percent_format='0.03%')
+reporter_2 = DataFrameReporter(float_format='0.03f', percent_format='0.01%', include_all=True)
+
+reporter_1.show_report(data, 'Отчёт в формате 1:')
+print()
+reporter_2.show_report(data, 'Отчёт в формате 2:')
